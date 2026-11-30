@@ -1,0 +1,75 @@
+{
+  "name": "playwright-turnstile-kit",
+  "version": "1.0.0",
+  "description": "Zero-network Cloudflare Turnstile E2E mock (with optional Angular adapter), passive network/DOM error diagnostics, and a local multi-mode test stand.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mock": {
+      "types": "./dist/mock.d.ts",
+      "import": "./dist/mock.js"
+    },
+    "./diagnostics": {
+      "types": "./dist/diagnostics.d.ts",
+      "import": "./dist/diagnostics.js"
+    },
+    "./stand": {
+      "types": "./dist/stand/server.d.ts",
+      "import": "./dist/stand/server.js"
+    }
+  },
+  "bin": {
+    "turnstile-stand": "./dist/stand/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ru.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "stand": "tsx src/stand/cli.ts"
+  },
+  "keywords": [
+    "playwright",
+    "cloudflare",
+    "turnstile",
+    "e2e-testing",
+    "angular",
+    "diagnostics",
+    "mock"
+  ],
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.45.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.0"
+  }
+}
